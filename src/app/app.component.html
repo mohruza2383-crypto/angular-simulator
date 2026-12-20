@@ -1,32 +1,140 @@
-<header class="header">
 
-  <div class="logo">
-    <img src="/logo.png" alt="Логотип">
+@if (isLoading) {
+  <div class="loader-screen">
+    <div class="loader"></div>
+    <p>Загрузка...</p>
   </div>
+} @else {
 
-  <nav class="menu">
-    <a href="#">Главная</a>
-    <a href="#">Про гида</a>
-    <a href="#">Программа тура</a>
-    <a href="#">Стоимость</a>
-    <a href="#">Блог</a>
-    <a href="#">Контакты</a>
-  </nav>
+  <header class="header">
 
-  <button class="consultation">
-    Консультация
-  </button>
+    <div class="logo">
+      <img src="/logo.png" alt="Логотип">
+    </div>
 
-</header>
+    <nav class="menu">
+      <a href="#">Главная</a>
+      <a href="#">Про гида</a>
+      <a href="#">Программа тура</a>
+      <a href="#">Стоимость</a>
+      <a href="#">Блог</a>
+      <a href="#">Контакты</a>
+    </nav>
 
-<section class="hero">
+    <button class="consultation">
+      Консультация
+    </button>
 
-  <div class="hero-content">
-    <h1>
-      НАСЛАДИСЬ ПРОГУЛКОЙ В ГОРАХ
-      <br>
-      С КОМАНДОЙ ЕДИНОМЫШЛЕННИКОВ
-    </h1>
-  </div>
+    <div class="header-functions">
 
-</section>
+      <div class="display-block">
+        @if (showTimer) {
+          <span>{{ currentDate }}</span>
+        } @else {
+          <span>Счётчик: {{ counter }}</span>
+        }
+
+        <button (click)="toggleDisplay()">
+          {{ showTimer ? 'Показать счётчик' : 'Показать время' }}
+        </button>
+      </div>
+
+      <div class="counter">
+        <button (click)="decreaseCounter()" [disabled]="counter === 0">
+          -
+        </button>
+
+        <span>{{ counter }}</span>
+
+        <button (click)="increaseCounter()">
+          +
+        </button>
+      </div>
+
+    </div>
+
+  </header>
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <h1>
+        НАСЛАДИСЬ ПРОГУЛКОЙ В ГОРАХ
+        <br>
+        С КОМАНДОЙ ЕДИНОМЫШЛЕННИКОВ
+      </h1>
+    </div>
+
+  </section>
+
+  <section class="advantages">
+
+    <div class="advantages-list">
+
+      @for (item of advantages; track item.title) {
+        <div class="advantage-card">
+
+          <div class="advantage-icon">
+            {{ item.icon }}
+          </div>
+
+          <div class="advantage-info">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+
+        </div>
+      }
+
+    </div>
+
+  </section>
+
+  <section class="booking">
+
+    <h2>Подбери своё путешествие</h2>
+
+    <div class="booking-fields">
+
+      <select [(ngModel)]="selectedTour">
+        <option value="">Выбери направление</option>
+        <option value="Горы">Горы</option>
+        <option value="Лес">Лес</option>
+        <option value="Озеро">Озеро</option>
+      </select>
+
+      <input
+        type="number"
+        [(ngModel)]="peopleCount"
+        placeholder="Количество человек"
+        min="1"
+      >
+
+      <button
+        [disabled]="!selectedTour || !peopleCount || peopleCount < 1"
+        (click)="submitForm()"
+      >
+        Подобрать тур
+      </button>
+
+    </div>
+
+    <p>{{ formMessage }}</p>
+
+  </section>
+
+  <section class="live-input">
+
+    <h2>Live Input</h2>
+
+    <input
+      type="text"
+      [(ngModel)]="liveText"
+      placeholder="Напиши что-нибудь..."
+    >
+
+    <p>Ты написал: {{ liveText }}</p>
+
+  </section>
+
+}

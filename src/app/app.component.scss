@@ -1,59 +1,202 @@
+
 :host {
   display: block;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  height: 80px;
-  background-color: #354657;
-  color: white;
-  padding: 0 30px;
+* {
+  box-sizing: border-box;
 }
 
-.logo {
-  font-size: 20px;
-  font-weight: bold;
+.header {
+  min-height: 100px;
+  padding: 15px 5%;
+  background: #263746;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: white;
+}
+
+.logo img {
+  width: 100px;
 }
 
 .menu {
   display: flex;
-  gap: 25px;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 .menu a {
   color: white;
   text-decoration: none;
-  font-size: 13px;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  color: #e6b66a;
 }
 
 .consultation {
-  background-color: white;
-  color: #354657;
+  padding: 12px 25px;
   border: none;
-  padding: 12px 20px;
-  cursor: pointer;
   border-radius: 25px;
+  cursor: pointer;
+}
+
+.header-functions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.display-block,
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header button,
+.counter button {
+  cursor: pointer;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+}
+
+.counter button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .hero {
-  height: 550px;
+  min-height: 550px;
   background-image: url('/mountains.webp');
   background-size: cover;
   background-position: center;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.hero-content {
-  width: 80%;
-  color: white;
+  text-align: center;
+  padding: 30px;
 }
 
 .hero h1 {
-  font-size: 36px;
-  font-weight: bold;
+  color: white;
+  font-size: 38px;
   line-height: 1.5;
+}
+
+.advantages {
+  padding: 60px 10%;
+  background: #f5f6f6;
+}
+
+.advantages-list {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px;
+  border: 5px solid #b20c62;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.advantage-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.advantage-card:hover {
+  transform: scale(1.03);
+  background: #e4eeee;
+  border: 1px solid #b20c62;
+}
+
+.advantage-icon {
+  font-size: 35px;
+}
+
+.advantage-info h3 {
+  margin: 0 0 8px;
+}
+
+.advantage-info p {
+  margin: 0;
+  color: #555;
+}
+
+.booking,
+.live-input {
+  padding: 50px 10%;
+  text-align: center;
+}
+
+.booking-fields {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.booking-fields select,
+.booking-fields input,
+.live-input input {
+  padding: 13px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+}
+
+.booking-fields button {
+  padding: 13px 25px;
+  background: #263746;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.booking-fields button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.live-input p {
+  font-size: 20px;
+}
+
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  background: #263746;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.loader {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #ffffff55;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
