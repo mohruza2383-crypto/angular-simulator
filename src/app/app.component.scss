@@ -1,0 +1,59 @@
+:host {
+  display: block;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 80px;
+  background-color: #354657;
+  color: white;
+  padding: 0 30px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  gap: 25px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.consultation {
+  background-color: white;
+  color: #354657;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 25px;
+}
+
+.hero {
+  height: 550px;
+  background-image: url('/mountains.webp');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  width: 80%;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 36px;
+  font-weight: bold;
+  line-height: 1.5;
+}
