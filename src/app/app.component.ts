@@ -1,11 +1,14 @@
-
+import { LocalStorageService } from './local-storage.service';
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Color } from '../enums/Color';
+import { MessageType } from '../enums/MessageType';
+import { MessageService } from './message.service';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],
+  imports: [FormsModule, NgTemplateOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -17,17 +20,61 @@ export class AppComponent implements OnInit, OnDestroy {
     {
       icon: '🧭',
       title: 'Опытный гид',
-      description: 'Профессиональный гид поможет сделать путешествие комфортным.'
+      description: 'Путешествуй с профессионалами.'
     },
     {
       icon: '🛡️',
       title: 'Безопасный поход',
-      description: 'Безопасность и комфорт на протяжении всего маршрута.'
+      description: 'Мы заботимся о твоей безопасности.'
     },
     {
       icon: '🏷️',
       title: 'Лояльные цены',
-      description: 'Доступные цены на наши туристические программы.'
+      description: 'Лучшие предложения для путешествий.'
+    }
+  ];
+
+  public popularDirections = [
+    {
+      image: '/lake.png',
+      title: 'Озеро возле гор',
+      rating: '4.8',
+      price: '400 $'
+    },
+    {
+      image: '/night-mountains.png',
+      title: 'Ночь в горах',
+      rating: '4.9',
+      price: '500 $'
+    },
+    {
+      image: '/mountain-yoga.png',
+      title: 'Растяжка в горах',
+      rating: '5.0',
+      price: '230 $'
+    }
+  ];
+
+  public blogPosts = [
+    {
+      image: '/italy.png',
+      title: 'Красивая Италия, какая она в реальности?',
+      description: 'Путешествие по самым красивым уголкам Италии.'
+    },
+    {
+      image: '/flight.png',
+      title: 'Долой сомнения! Весь мир открыт для вас',
+      description: 'Откройте для себя новые страны и впечатления.'
+    },
+    {
+      image: '/solo-travel.png',
+      title: 'Как подготовиться к путешествию в одиночку?',
+      description: 'Полезные советы для самостоятельных путешественников.'
+    },
+    {
+      image: '/india.png',
+      title: 'Индия ... летим?',
+      description: 'Путешествие в удивительную Индию.'
     }
   ];
 
@@ -39,13 +86,15 @@ export class AppComponent implements OnInit, OnDestroy {
   public peopleCount: number | null = null;
   public liveText = '';
   public formMessage = '';
-
   public isLoading = true;
 
   private timerId: ReturnType<typeof setInterval> | undefined;
   private loadingId: ReturnType<typeof setTimeout> | undefined;
 
-  constructor() {
+  constructor(
+  public messageService: MessageService,
+  private localStorageService: LocalStorageService
+) {
     this.saveLastVisit();
     this.countVisits();
   }
@@ -61,32 +110,45 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   public ngOnDestroy(): void {
-    if (this.timerId) clearInterval(this.timerId);
-    if (this.loadingId) clearTimeout(this.loadingId);
+    if (this.timerId) {
+      clearInterval(this.timerId);
+    }
+
+    if (this.loadingId) {
+      clearTimeout(this.loadingId);
+    }
   }
 
   public isPrimaryColor(color: Color): boolean {
-    return color === Color.RED ||
-      color === Color.GREEN ||
-      color === Color.BLUE;
+    return [
+      Color.RED,
+      Color.GREEN,
+      Color.BLUE
+    ].includes(color);
   }
 
   public saveLastVisit(): void {
-    localStorage.setItem('lastVisit', new Date().toLocaleString());
-  }
+  this.localStorageService.setItem(
+    'lastVisit',
+    new Date().toLocaleString()
+  );
+}
 
   public countVisits(): void {
-    let count = Number(localStorage.getItem('visits')) || 0;
-    count++;
-    localStorage.setItem('visits', count.toString());
-  }
+  let count = this.localStorageService.getItem<number>('visits') || 0;
+  count++;
+
+  this.localStorageService.setItem('visits', count);
+}
 
   public increaseCounter(): void {
     this.counter++;
   }
 
   public decreaseCounter(): void {
-    if (this.counter > 0) this.counter--;
+    if (this.counter > 0) {
+      this.counter--;
+    }
   }
 
   public toggleDisplay(): void {
@@ -94,6 +156,36 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   public submitForm(): void {
-    this.formMessage = 'Заявка подготовлена!';
+    this.formMessage =
+      `Вы выбрали: ${this.selectedTour}. Количество человек: ${this.peopleCount}`;
   }
+
+  public showSuccess(): void {
+    this.messageService.addMessage(
+      'Операция выполнена успешно!',
+      MessageType.SUCCESS
+    );
+  }
+
+  public showError(): void {
+    this.messageService.addMessage(
+      'Произошла ошибка!',
+      MessageType.ERROR
+    );
+  }
+
+  public showWarning(): void {
+    this.messageService.addMessage(
+      'Внимание!',
+      MessageType.WARNING
+    );
+  }
+
+  public showInfo(): void {
+    this.messageService.addMessage(
+      'Информационное сообщение',
+      MessageType.INFO
+    );
+  }
+
 }
