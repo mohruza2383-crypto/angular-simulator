@@ -1,0 +1,42 @@
+
+<section class="users-page">
+  <div class="users-heading">
+    <span class="eyebrow">НАША КОМАНДА</span>
+    <h1>Пользователи</h1>
+    <p>Познакомьтесь с участниками нашего сообщества путешественников.</p>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Загружаем пользователей...</p>
+    </div>
+  } @else if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else {
+    <div class="users-grid">
+      @for (user of users; track user.id) {
+        <article class="user-card">
+          <div class="avatar">
+            {{ user.name.charAt(0) }}
+          </div>
+
+          <h2>{{ user.name }}</h2>
+          <p class="username">@{{ user.username }}</p>
+
+          <div class="user-info">
+            <p><strong>Город:</strong> {{ user.address.city }}</p>
+            <p><strong>Компания:</strong> {{ user.company.name }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Телефон:</strong> {{ user.phone }}</p>
+          </div>
+
+          <a [href]="'https://' + user.website" target="_blank">
+            Перейти на сайт
+          </a>
+        </article>
+      }
+    </div>
+  }
+</section>
+

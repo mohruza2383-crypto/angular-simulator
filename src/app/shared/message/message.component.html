@@ -1,0 +1,7 @@
+<div class="messages">
+  @for (message of messageService.messages; track message.id) {
+    <div class="message" [ngClass]="message.type">
+      {{ message.text }}
+    </div>
+  }
+</div>

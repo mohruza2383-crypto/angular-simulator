@@ -1,0 +1,69 @@
+
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>
+      НАСЛАДИСЬ ПРОГУЛКОЙ В ГОРАХ
+      <br>
+      С КОМАНДОЙ ЕДИНОМЫШЛЕННИКОВ
+    </h1>
+  </div>
+</section>
+
+<section class="advantages">
+  <div class="advantages-list">
+    @for (item of advantages; track item.title) {
+      <div class="advantage-card">
+        <div class="advantage-icon">
+          {{ item.icon }}
+        </div>
+
+        <div class="advantage-info">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="booking">
+  <h2>Подбери своё путешествие</h2>
+
+  <div class="booking-fields">
+    <select [(ngModel)]="selectedTour">
+      <option value="">Выбери направление</option>
+      <option value="Горы">Горы</option>
+      <option value="Лес">Лес</option>
+      <option value="Озеро">Озеро</option>
+    </select>
+
+    <input
+      type="number"
+      [(ngModel)]="peopleCount"
+      placeholder="Количество человек"
+      min="1"
+    >
+
+    <button
+      [disabled]="!selectedTour || !peopleCount || peopleCount < 1"
+      (click)="submitForm()"
+    >
+      Подобрать тур
+    </button>
+  </div>
+
+  <p>{{ formMessage }}</p>
+</section>
+
+<section class="live-input">
+  <h2>Live Input</h2>
+
+  <input
+    type="text"
+    [(ngModel)]="liveText"
+    placeholder="Напиши что-нибудь..."
+  >
+
+  <p>Ты написал: {{ liveText }}</p>
+</section>

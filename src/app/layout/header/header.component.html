@@ -1,0 +1,15 @@
+<header class="header">
+  <a routerLink="/" class="logo">Travel</a>
+
+  <nav class="navigation">
+    @for (link of navLinks; track link.path) {
+      <a
+        [routerLink]="link.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        {{ link.title }}
+      </a>
+    }
+  </nav>
+</header>

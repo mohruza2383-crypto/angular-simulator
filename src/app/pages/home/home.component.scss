@@ -1,0 +1,177 @@
+
+:host {
+  display: block;
+  color: #263d3b;
+  font-family: Arial, sans-serif;
+}
+
+.hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 30px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(12, 39, 37, 0.35), rgba(12, 39, 37, 0.65)),
+    url('/mountains.webp') center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 900px;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(30px, 5vw, 58px);
+  line-height: 1.25;
+  letter-spacing: 2px;
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+}
+
+.advantages {
+  padding: 70px 7%;
+  background: #f5f3ec;
+}
+
+.advantages-list {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.advantage-card {
+  padding: 35px 25px;
+  text-align: center;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(30, 60, 55, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.advantage-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px rgba(30, 60, 55, 0.14);
+}
+
+.advantage-icon {
+  font-size: 42px;
+  margin-bottom: 18px;
+}
+
+.advantage-info h3 {
+  margin-bottom: 12px;
+  color: #24534d;
+  font-size: 21px;
+}
+
+.advantage-info p {
+  color: #71807a;
+  line-height: 1.6;
+}
+
+.booking {
+  padding: 75px 25px;
+  text-align: center;
+  background: #e5eee8;
+}
+
+.booking h2,
+.live-input h2 {
+  margin-bottom: 30px;
+  color: #24534d;
+  font-size: 30px;
+}
+
+.booking-fields {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.booking-fields select,
+.booking-fields input,
+.live-input input {
+  min-width: 200px;
+  padding: 15px 18px;
+  border: 1px solid #ccd8d0;
+  border-radius: 10px;
+  background: #fff;
+  color: #263d3b;
+  font-size: 15px;
+  outline: none;
+}
+
+.booking-fields select:focus,
+.booking-fields input:focus,
+.live-input input:focus {
+  border-color: #387d70;
+  box-shadow: 0 0 0 3px rgba(56, 125, 112, 0.12);
+}
+
+.booking-fields button {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  background: #245b50;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.booking-fields button:hover:not(:disabled) {
+  background: #173f38;
+}
+
+.booking-fields button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.booking > p {
+  margin-top: 20px;
+  color: #24534d;
+}
+
+.live-input {
+  padding: 65px 25px;
+  text-align: center;
+  background: #f5f3ec;
+}
+
+.live-input input {
+  width: min(100%, 450px);
+}
+
+.live-input p {
+  margin-top: 20px;
+  color: #71807a;
+}
+
+@media (max-width: 750px) {
+  .hero {
+    min-height: 380px;
+  }
+
+  .advantages-list {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-fields {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .booking-fields select,
+  .booking-fields input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
