@@ -1,0 +1,54 @@
+
+:host {
+  display: block;
+}
+
+.not-found {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  text-align: center;
+  background: #f5f3ec;
+  color: #263d3b;
+}
+
+.not-found-content {
+  max-width: 650px;
+}
+
+.error-code {
+  display: block;
+  color: #245b50;
+  font-size: clamp(100px, 20vw, 180px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.not-found h1 {
+  margin: 25px 0 15px;
+  color: #24534d;
+  font-size: clamp(26px, 5vw, 38px);
+}
+
+.not-found p {
+  margin-bottom: 30px;
+  color: #71807a;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.not-found a {
+  display: inline-block;
+  padding: 15px 25px;
+  border-radius: 10px;
+  background: #245b50;
+  color: white;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.not-found a:hover {
+  background: #173f38;
+}
