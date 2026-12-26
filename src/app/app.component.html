@@ -1,14 +1,9 @@
-@if (isLoading) {
-  <div class="loader-screen">
-    <div class="loader"></div>
-    <p>Загрузка...</p>
-  </div>
-} @else {
-  <app-header></app-header>
+<app-loader></app-loader>
 
-  <router-outlet></router-outlet>
+<app-header></app-header>
 
-  <app-message></app-message>
+<router-outlet></router-outlet>
 
-  <app-footer></app-footer>
-}
+<app-message></app-message>
+
+<app-footer></app-footer>
