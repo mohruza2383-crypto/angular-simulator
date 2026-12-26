@@ -1,20 +1,27 @@
-import { MessageComponent } from './shared/message/message.component';
-import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './layout/header/header.component';
+
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterOutlet } from '@angular/router';
+
 import { Color } from '../enums/Color';
-import { FooterComponent } from './layout/footer/footer.component';
 import { LocalStorageService } from './local-storage.service';
+
+import { HeaderComponent } from './layout/header/header.component';
+import { FooterComponent } from './layout/footer/footer.component';
+import { MessageComponent } from './shared/message/message.component';
+import { LoaderComponent } from './loader/loader.component';
 
 @Component({
   selector: 'app-root',
   imports: [
+    CommonModule,
     FormsModule,
     FooterComponent,
     HeaderComponent,
     RouterOutlet,
     MessageComponent,
+    LoaderComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
